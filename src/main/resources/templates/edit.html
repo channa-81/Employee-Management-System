@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Edit Employee Details</title>
+
+<style>
+
+    /* ---------- GLOBAL THEME ---------- */
+    body {
+        background: #0d0d0d;
+        color: #ffffff;
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+    }
+
+    h2 {
+        font-size: 32px;
+        margin-bottom: 25px;
+        text-shadow: 0 0 10px #00eaff;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    /* ---------- FORM BOX ---------- */
+    .form-box {
+        margin-top: 40px;
+        width: 450px;
+        padding: 30px;
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(6px);
+        border-radius: 12px;
+        box-shadow: 0px 0px 20px rgba(0, 255, 255, 0.2);
+        animation: slideUp 0.8s ease-in-out;
+    }
+
+    /* ---------- LABEL ---------- */
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 16px;
+    }
+
+    /* ---------- INPUT FIELDS ---------- */
+    input {
+        width: 90%;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        outline: none;
+        background: rgba(255,255,255,0.1);
+        color: #00f0ff;
+        font-size: 15px;
+        transition: 0.3s;
+        box-shadow: 0px 0px 5px rgba(0, 255, 255, 0.2);
+    }
+
+    input:focus {
+        transform: scale(1.05);
+        background: rgba(0,255,255,0.1);
+        box-shadow: 0 0 10px #00eaff;
+    }
+
+    /* ---------- BUTTON ---------- */
+    button {
+        background: linear-gradient(45deg, #00eaff, #0077ff);
+        color: black;
+        border: none;
+        padding: 12px 20px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+        width: 60%;
+        margin-top: 25px;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 12px #00eaff;
+    }
+
+    /* ---------- BACK BUTTON ---------- */
+    .back-btn {
+        margin-top: 15px;
+        background: linear-gradient(45deg, #00ffaa, #00cc88);
+        width: 40%;
+    }
+
+    /* ---------- ANIMATIONS ---------- */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+</style>
+
+</head>
+<body>
+
+    <div class="form-box">
+        <h2>Edit Employee</h2>
+
+        <form action="/update" method="post">
+
+            <input type="hidden" name="id" th:value="${employee.id}">
+
+            <label>Name:</label>
+            <input type="text" placeholder="Employee Name" name="name" th:value="${employee.name}" required>
+            <br><br>
+
+            <label>Email:</label>
+            <input type="email" placeholder="Employee Email" name="email" th:value="${employee.email}" required>
+            <br><br>
+
+            <label>Mobile:</label>
+            <input type="number" placeholder="Employee Mobile No" name="mobile" th:value="${employee.mobile}" required>
+            <br><br>
+
+            <label>Salary:</label>
+            <input type="number" placeholder="Employee Salary" name="salary" th:value="${employee.salary}" required>
+            <br><br>
+
+            <label>Image URL:</label>
+            <input type="text" placeholder="Employee Image Link" name="imageLink" th:value="${employee.imageLink}" required>
+            <br><br>
+
+            <div style="text-align:center;">
+                <button type="submit">Update</button>
+
+                <a href="/">
+                    <button type="button" class="back-btn">Back</button>
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+</html>
