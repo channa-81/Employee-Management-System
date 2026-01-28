@@ -21,10 +21,7 @@ pipeline {
 
         stage('Build') {
             steps {
-                // Clean and build the Spring Boot project JAR using Maven
-                script {
-                    sh "${MAVEN_HOME}/bin/mvn clean package -DskipTests"
-                }
+                sh '/var/lib/jenkins/tools/hudson.tasks.Maven_MavenInstallation/maven/bin/mvn clean package -DskipTest'
             }
         }
 
