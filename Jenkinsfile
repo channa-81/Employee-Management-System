@@ -12,8 +12,10 @@ pipeline {
     }
 
     stage("Build") {
-      script {
-        sh 'mvn clean package'
+      steps {
+        script {
+          sh 'mvn clean package'
+        }
       }
     }
   }
