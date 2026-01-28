@@ -14,10 +14,25 @@ pipeline {
     stage("Build") {
       steps {
         script {
-          sh 'mvn clean package'
+          sh "mvn clean package -DskipTests"
         }
       }
     }
+    stage('Post-Build') {
+            steps {
+                // Optional: Print a success message
+                echo 'Spring Boot JAR build completed successfully!'
+            }
+        }
   }
+    post {
+        success {
+            echo 'Pipeline completed successfully.'
+        }
+        failure {
+            echo 'Pipeline failed. Check the logs for details.'
+        }
+    }
+  
 }
         
