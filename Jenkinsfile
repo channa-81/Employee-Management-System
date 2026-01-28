@@ -7,8 +7,7 @@ pipeline {
     }
 
     tools {
-        maven 'Maven 3.8.8' // Define Maven installation name from Jenkins Global Tool Configuration
-        jdk 'JDK 17'         // Define JDK installation name from Jenkins Global Tool Configuration
+        maven 'maven' // Define Maven installation name from Jenkins Global Tool Configuration
     }
 
     stages {
@@ -16,7 +15,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 // Checkout code from Git repository
-                git branch: 'main', url: 'https://github.com/your-repo/spring-boot-project.git'
+                git branch: 'master', url: 'https://github.com/channa-81/Employee-Management-System.git'
             }
         }
 
@@ -26,13 +25,6 @@ pipeline {
                 script {
                     sh "${MAVEN_HOME}/bin/mvn clean package -DskipTests"
                 }
-            }
-        }
-
-        stage('Archive JAR') {
-            steps {
-                // Archive the built JAR for later use or deployment
-                archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
             }
         }
 
